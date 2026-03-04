@@ -1,0 +1,79 @@
+<navigation-bar title="记账首页" back="{{false}}" color="#1f2a44" background="#F4F7FF"></navigation-bar>
+
+<scroll-view
+  class="scrollarea"
+  scroll-y
+  type="list"
+  refresher-enabled="{{true}}"
+  refresher-triggered="{{refresherTriggered}}"
+  bindrefresherrefresh="onRefresherRefresh"
+>
+  <view class="page-content">
+    <view class="summary-panel">
+      <view class="summary-header">
+        <view class="summary-title-row">
+          <text class="summary-title">收支总览</text>
+          <picker mode="date" fields="month" value="{{selectedMonthValue}}" bindchange="onMonthChange">
+            <view class="month-picker-trigger">
+              <text class="month-picker-text">{{selectedMonthLabel}}</text>
+              <text class="month-picker-arrow">▾</text>
+            </view>
+          </picker>
+        </view>
+        <text class="summary-subtitle">北京时间 · 下拉刷新 · 长按记录删除</text>
+      </view>
+
+      <view class="stats-row">
+        <view class="stat-card income-card">
+          <text class="stat-title">收入</text>
+          <text class="stat-amount income-text">¥{{monthIncomeText}}</text>
+        </view>
+        <view class="stat-card expense-card">
+          <text class="stat-title">支出</text>
+          <text class="stat-amount expense-text">¥{{monthExpenseText}}</text>
+        </view>
+        <view class="stat-card balance-card">
+          <text class="stat-title">结余</text>
+          <text class="stat-amount balance-text">¥{{monthBalanceText}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="records-panel">
+      <view class="records-header">
+        <text class="section-title">收支记录</text>
+      </view>
+
+      <block wx:if="{{groupedRecords.length > 0}}">
+        <block wx:for="{{groupedRecords}}" wx:key="groupKey" wx:for-item="group">
+          <view class="date-group">
+            <view class="date-title-wrap">
+              <text class="date-title">{{group.groupLabel}}</text>
+            </view>
+
+            <block wx:for="{{group.records}}" wx:key="id" wx:for-item="record">
+              <view class="record-item" data-id="{{record.id}}" data-category="{{record.category}}" bindlongpress="onLongPressRecord">
+                <view class="record-left">
+                  <view class="category-icon">{{record.icon}}</view>
+                  <view class="record-text">
+                    <text class="category-name">{{record.category}}</text>
+                    <text class="record-note">{{record.note || '无备注'}}</text>
+                  </view>
+                </view>
+
+                <text class="record-amount {{record.type === 'income' ? 'income-text' : 'expense-text'}}">{{record.displayAmountText}}</text>
+              </view>
+            </block>
+          </view>
+        </block>
+      </block>
+
+      <view wx:else class="empty-state">
+        <text class="empty-title">暂无记录</text>
+        <text class="empty-desc">点击下方 + 按钮开始记账</text>
+      </view>
+    </view>
+  </view>
+</scroll-view>
+
+<button class="add-button" bindtap="goToAdd">+</button>

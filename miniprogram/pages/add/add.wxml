@@ -1,0 +1,53 @@
+<navigation-bar title="添加记录" back="{{true}}" color="#1f2a44" background="#F4F7FF"></navigation-bar>
+
+<view class="add-page">
+  <view class="hero-card">
+    <text class="hero-title">新增一笔记录</text>
+    <text class="hero-subtitle">快速记账，管理每一分钱</text>
+  </view>
+
+  <view class="section tab-section">
+    <view class="tab-row">
+      <block wx:for="{{tabs}}" wx:key="value" wx:for-item="tab">
+        <view class="tab-item {{activeType === tab.value ? 'tab-item--active' : ''}}" data-type="{{tab.value}}" bindtap="onTypeChange">{{tab.label}}</view>
+      </block>
+    </view>
+  </view>
+
+  <view class="section amount-section">
+    <text class="section-label">金额</text>
+    <view class="amount-box">
+      <text class="amount-symbol">¥</text>
+      <input class="amount-input" type="digit" placeholder="0.00" value="{{amountInput}}" bindinput="onAmountInput" />
+    </view>
+  </view>
+
+  <view class="section category-section">
+    <text class="section-label">分类</text>
+    <view class="category-grid">
+      <block wx:for="{{categories}}" wx:key="name" wx:for-item="item" wx:for-index="index">
+        <view class="category-item {{index === selectedCategoryIndex ? 'category-item--active' : ''}}" data-index="{{index}}" bindtap="onCategorySelect">
+          <text class="category-icon">{{item.icon}}</text>
+          <text class="category-name">{{item.name}}</text>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <view class="section note-section">
+    <text class="section-label">备注</text>
+    <input class="note-input" type="text" placeholder="添加备注（可选）" maxlength="50" value="{{note}}" bindinput="onNoteInput" />
+  </view>
+
+  <view class="section date-section">
+    <text class="section-label">日期</text>
+    <picker mode="date" value="{{date}}" bindchange="onDateChange">
+      <view class="date-picker">
+        <text class="date-value">{{date}}</text>
+        <text class="date-arrow">›</text>
+      </view>
+    </picker>
+  </view>
+</view>
+
+<button class="save-btn" bindtap="onSave">保存记录</button>
